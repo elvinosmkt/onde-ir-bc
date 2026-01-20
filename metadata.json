@@ -1,0 +1,7 @@
+{
+  "name": "ONDEIRBC",
+  "description": "The premier gastronomic promotion platform for Balneário Camboriú. Explore exclusive Buy 1 Get 1 offers and manage your digital coupon wallet.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
