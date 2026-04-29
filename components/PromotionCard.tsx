@@ -15,13 +15,13 @@ export const PromotionCard: React.FC<PromotionCardProps> = ({ promotion, onClick
       className="bg-white rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-gray-100 overflow-hidden relative cursor-pointer active:scale-[0.99] transition-all hover:shadow-lg mb-4"
     >
       {/* Card Header */}
-      <div className="flex justify-between items-center px-5 py-4 border-b border-gray-50/50">
+      <div className="flex justify-between items-center px-6 py-5 border-b border-gray-50/50">
         <div>
-          <h3 className="font-bold text-[#0F172A] text-base tracking-tight">{promotion.restaurantName}</h3>
-          <p className="text-[10px] text-gray-400 uppercase tracking-wide font-medium">{promotion.category}</p>
+          <h3 className="font-serif italic font-bold text-[#4B0002] text-lg tracking-wide">{promotion.restaurantName}</h3>
+          <p className="text-[10px] text-gray-400 uppercase tracking-[0.2em] font-bold">{promotion.category}</p>
         </div>
-        <button className="text-gray-300 hover:text-[#C0A062] transition-colors">
-           <Heart size={20} strokeWidth={1.5} />
+        <button className="text-gray-200 hover:text-[#C0A062] transition-colors">
+           <Heart size={20} className="fill-current" />
         </button>
       </div>
 
@@ -48,13 +48,13 @@ export const PromotionCard: React.FC<PromotionCardProps> = ({ promotion, onClick
         </div>
 
         {/* Content */}
-        <div className="w-1/2 bg-white p-4 flex flex-col justify-center items-center text-center pl-9">
-          <p className="text-xs text-gray-600 font-medium leading-relaxed mb-3">
+        <div className="w-1/2 bg-white p-6 flex flex-col justify-center items-center text-center pl-10">
+          <p className="text-xs text-[#4B0002] font-serif italic font-medium leading-relaxed mb-4">
             {promotion.title}
           </p>
-          <div className="h-px w-8 bg-gray-200 mb-3"></div>
-          <p className="text-[10px] text-[#C0A062] font-bold uppercase tracking-wider">
-            ou de menor valor
+          <div className="h-0.5 w-6 bg-[#C0A062]/30 mb-4"></div>
+          <p className="text-[9px] text-[#C0A062] font-bold uppercase tracking-[0.2em]">
+            Rótulo Selecionado
           </p>
         </div>
       </div>

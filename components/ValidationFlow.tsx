@@ -13,6 +13,8 @@ interface ValidationFlowProps {
 
 export const ValidationFlow: React.FC<ValidationFlowProps> = ({ coupon, onClose, onSuccess, onReviewSubmit }) => {
   const [step, setStep] = useState<'scanner' | 'validated'>('scanner');
+  const [validationMode, setValidationMode] = useState<'qr' | 'manual'>('qr');
+  const [manualCode, setManualCode] = useState('');
   const [validationCode, setValidationCode] = useState('');
   const [validationTime, setValidationTime] = useState('');
   const [activeTab, setActiveTab] = useState<'ticket' | 'comments' | 'rate'>('ticket');
@@ -30,13 +32,13 @@ export const ValidationFlow: React.FC<ValidationFlowProps> = ({ coupon, onClose,
 
   // Simulation of QR Scanning
   useEffect(() => {
-    if (step === 'scanner') {
+    if (step === 'scanner' && validationMode === 'qr') {
       const timer = setTimeout(() => {
         handleScanSuccess();
-      }, 3000); // Simulate 3s scanning
+      }, 4000); // Simulate 4s scanning
       return () => clearTimeout(timer);
     }
-  }, [step]);
+  }, [step, validationMode]);
 
   // Update cashback when bill value changes
   useEffect(() => {
@@ -55,6 +57,15 @@ export const ValidationFlow: React.FC<ValidationFlowProps> = ({ coupon, onClose,
     setValidationTime(now.toLocaleTimeString('pt-BR'));
     setStep('validated');
     onSuccess(code); // Trigger parent update
+  };
+
+  const handleManualValidation = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (manualCode.length >= 4) {
+       handleScanSuccess();
+    } else {
+       alert("O código do estabelecimento deve ter pelo menos 4 dígitos.");
+    }
   };
 
   const getRatingLabel = (stars: number) => {
@@ -103,32 +114,79 @@ export const ValidationFlow: React.FC<ValidationFlowProps> = ({ coupon, onClose,
 
   if (step === 'scanner') {
     return (
-      <div className="fixed inset-0 z-[100] bg-black text-white flex flex-col">
-        <div className="p-6 flex justify-between items-center bg-black/50 backdrop-blur-md">
-          <h2 className="text-lg font-bold">Escanear QR do Local</h2>
+      <div className="fixed inset-0 z-[100] bg-[#1A1A1A] text-white flex flex-col">
+        <div className="p-6 flex justify-between items-center bg-black/20 backdrop-blur-md">
+          <div className="flex flex-col">
+             <h2 className="text-lg font-bold font-serif italic">Validar Experiência</h2>
+             <p className="text-[10px] text-gray-400 tracking-wider">ESTABELECIMENTO: {coupon.promotion.restaurantName.toUpperCase()}</p>
+          </div>
           <button onClick={onClose} className="p-2 bg-white/10 rounded-full">
             <X size={20} />
           </button>
         </div>
+
+        {/* Mode Switch */}
+        <div className="flex px-6 gap-2 mt-4">
+           <button 
+             onClick={() => setValidationMode('qr')}
+             className={`flex-1 py-1 px-3 text-[10px] font-bold uppercase rounded-full border transition-all ${validationMode === 'qr' ? 'bg-[#C0A062] border-[#C0A062] text-black' : 'border-white/10 text-white/50'}`}
+           >
+             QR CODE
+           </button>
+           <button 
+             onClick={() => setValidationMode('manual')}
+             className={`flex-1 py-1 px-3 text-[10px] font-bold uppercase rounded-full border transition-all ${validationMode === 'manual' ? 'bg-[#C0A062] border-[#C0A062] text-black' : 'border-white/10 text-white/50'}`}
+           >
+             CÓDIGO MANUAL
+           </button>
+        </div>
         
         <div className="flex-1 flex flex-col items-center justify-center p-6 relative">
-           {/* Scanner UI */}
-           <div className="w-72 h-72 border-2 border-[#C0A062] rounded-3xl relative overflow-hidden shadow-[0_0_50px_rgba(192,160,98,0.3)]">
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#C0A062]/20 to-transparent animate-scan h-full w-full"></div>
-              {/* Corner markers */}
-              <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-[#C0A062] rounded-tl-xl"></div>
-              <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-[#C0A062] rounded-tr-xl"></div>
-              <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-[#C0A062] rounded-bl-xl"></div>
-              <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-[#C0A062] rounded-br-xl"></div>
-           </div>
-           <p className="mt-8 text-gray-400 text-sm text-center animate-pulse">Aponte para o QR Code no balcão...</p>
+           {validationMode === 'qr' ? (
+             <>
+               <div className="w-72 h-72 border-2 border-[#C0A062] rounded-3xl relative overflow-hidden shadow-[0_0_50px_rgba(192,160,98,0.3)]">
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#C0A062]/20 to-transparent animate-scan h-full w-full"></div>
+                  {/* Corner markers */}
+                  <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-[#C0A062] rounded-tl-xl"></div>
+                  <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-[#C0A062] rounded-tr-xl"></div>
+                  <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-[#C0A062] rounded-bl-xl"></div>
+                  <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-[#C0A062] rounded-br-xl"></div>
+               </div>
+               <p className="mt-8 text-gray-400 text-sm text-center animate-pulse">Aponte para o QR Code no balcão...</p>
+             </>
+           ) : (
+             <form onSubmit={handleManualValidation} className="w-full max-w-xs text-center space-y-6">
+                <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4 border border-white/10">
+                   <QrCode size={32} className="text-[#C0A062]" />
+                </div>
+                <div>
+                   <h3 className="text-xl font-bold mb-2">Código do Local</h3>
+                   <p className="text-xs text-gray-400">Peça o código de 4 ou 5 dígitos para o atendente da casa.</p>
+                </div>
+                <input 
+                  type="text" 
+                  placeholder="DIGITE O CÓDIGO AQUI"
+                  className="w-full text-center bg-transparent border-b-2 border-[#C0A062] py-4 text-3xl font-mono focus:outline-none tracking-[0.3em] placeholder:text-white/10"
+                  value={manualCode}
+                  onChange={(e) => setManualCode(e.target.value.toUpperCase())}
+                  autoFocus
+                />
+                <button 
+                  type="submit"
+                  className="w-full bg-[#C0A062] text-black font-bold py-4 rounded-xl shadow-lg transition-transform active:scale-95 uppercase tracking-widest text-xs"
+                >
+                  Validar Código
+                </button>
+             </form>
+           )}
         </div>
 
-        {/* Simulating Camera Feed */}
-        <div className="absolute inset-0 -z-10 bg-gray-900">
-           {/* Placeholder for camera feed */}
-           <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1550966871-3ed3c47e2ce2?w=800&auto=format&fit=crop')] bg-cover opacity-30 blur-sm"></div>
-        </div>
+        {/* Simulating Camera Feed only for QR */}
+        {validationMode === 'qr' && (
+          <div className="absolute inset-0 -z-10 bg-gray-900">
+             <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1550966871-3ed3c47e2ce2?w=800&auto=format&fit=crop')] bg-cover opacity-30 blur-sm"></div>
+          </div>
+        )}
       </div>
     );
   }

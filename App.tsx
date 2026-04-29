@@ -7,36 +7,42 @@ import { PromotionCard } from './components/PromotionCard';
 import { RestaurantDetail } from './components/RestaurantDetail';
 import { Auth } from './components/Auth';
 import { ValidationFlow } from './components/ValidationFlow';
-import { CashbackRedemptionFlow } from './components/CashbackRedemptionFlow'; // Import the new component
+import { CashbackRedemptionFlow } from './components/CashbackRedemptionFlow';
 import { Profile } from './components/Profile';
 import { BuyPlan } from './components/BuyPlan';
+import { AdminDashboard } from './components/AdminDashboard'; // Importar novo painel
 import { 
   MOCK_PROMOTIONS, 
   CATEGORIES,
-  MOCK_VALIDATIONS
+  MOCK_VALIDATIONS,
+  CITIES
 } from './constants';
-import { User, Promotion, Coupon, CouponStatus, ValidationRecord, CashbackBalance } from './types';
-import { Search, MapPin, CheckCircle2, Lock, ArrowLeft } from 'lucide-react';
+import { User, Promotion, Coupon, CouponStatus, ValidationRecord, CashbackBalance, UserRole, PromotionStatus } from './types';
+import { Search, MapPin, CheckCircle2, Lock, ArrowLeft, ShieldCheck } from 'lucide-react';
 
 const App: React.FC = () => {
   const [currentPath, setCurrentPath] = useState('/');
   const [user, setUser] = useState<User | null>(null);
-  const [promotions] = useState<Promotion[]>(MOCK_PROMOTIONS);
+  const [promotions, setPromotions] = useState<Promotion[]>(MOCK_PROMOTIONS);
   const [coupons, setCoupons] = useState<Coupon[]>([]);
   const [selectedPromotion, setSelectedPromotion] = useState<Promotion | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'default' | 'distance'>('default');
+  const [selectedCity, setSelectedCity] = useState<string>(CITIES[0]);
   
   // Economy/Validation History State
   const [validationHistory, setValidationHistory] = useState<ValidationRecord[]>(MOCK_VALIDATIONS);
   
-  // Cashback State (Aggregated from History)
+  // Cashback State
   const [cashbackBalances, setCashbackBalances] = useState<CashbackBalance[]>([]);
 
   // Auth State
   const [showAuth, setShowAuth] = useState(false);
   const [authInitialView, setAuthInitialView] = useState<'login' | 'register'>('login');
+
+  // Admin View State
+  const [isAdminPanelOpen, setIsAdminPanelOpen] = useState(false);
 
   // Validation Flow State
   const [couponToValidate, setCouponToValidate] = useState<Coupon | null>(null);
@@ -50,10 +56,7 @@ const App: React.FC = () => {
   };
 
   const handleBuyAccessClick = () => {
-    // If user is logged in but has no access, go to payment. 
-    // If not logged in, register first.
     if (user && !user.hasAccess) {
-       // Ideally show payment modal, here we just show register view for simplicity of flow
        alert("Simulação: Redirecionando para pagamento...");
        setUser({...user, hasAccess: true});
        return;
@@ -65,9 +68,19 @@ const App: React.FC = () => {
   const handleAuthSuccess = (newUser: User) => {
     setUser(newUser);
     setShowAuth(false);
+    
+    // Simulação: Se o email conter 'admin', dá permissão de admin para testes
+    if (newUser.email.includes('admin')) {
+      setUser({ ...newUser, role: UserRole.ADMIN });
+    }
+
     if (currentPath === '/buy') {
         setCurrentPath('/');
     }
+  };
+
+  const handleUpdatePromotionStatus = (id: string, status: PromotionStatus) => {
+    setPromotions(prev => prev.map(p => p.id === id ? { ...p, status } : p));
   };
 
   const handleSelectPromotion = (promotion: Promotion) => {
@@ -102,7 +115,6 @@ const App: React.FC = () => {
     alert(`Experiência validada! Apresente o cupom na sua carteira.`);
   };
 
-  // Called when scanner is successful
   const handleValidationSuccess = (validationCode: string) => {
     if (couponToValidate) {
         setCoupons(prev => prev.map(c => {
@@ -119,14 +131,11 @@ const App: React.FC = () => {
     }
   };
 
-  // Called when user submits review/economy data
   const handleReviewSubmit = (record: ValidationRecord) => {
     setValidationHistory(prev => [record, ...prev]);
     
-    // Update/Create Cashback Balance
     if (record.restaurantName && record.cashbackEarned > 0) {
       setCashbackBalances(prev => {
-        // Simple logic: we match by name for simplicity in this mock, but should be ID
         const existing = prev.find(b => b.restaurantName === record.restaurantName);
         if (existing) {
           return prev.map(b => b.restaurantName === record.restaurantName 
@@ -147,33 +156,27 @@ const App: React.FC = () => {
 
   const handleRedemptionSuccess = (amountUsed: number) => {
     if (balanceToRedeem) {
-      // 1. Deduct from balance
       setCashbackBalances(prev => prev.map(b => 
         b.restaurantName === balanceToRedeem.restaurantName 
           ? { ...b, balance: b.balance - amountUsed, lastUpdated: new Date().toISOString() }
           : b
       ));
 
-      // 2. Add record to history (optional, using ValidationRecord structure)
-      // We record it as a validation with 0 bill but 'savedValue' = amountUsed to reflect "Savings"
       const redemptionRecord: ValidationRecord = {
         id: 'redemption-' + Date.now(),
         userId: user!.id,
         restaurantName: balanceToRedeem.restaurantName,
-        restaurantImage: 'https://images.unsplash.com/photo-1550966871-3ed3c47e2ce2?w=100', // Generic or lookup logic needed
+        restaurantImage: 'https://images.unsplash.com/photo-1550966871-3ed3c47e2ce2?w=100',
         restaurantId: balanceToRedeem.restaurantId,
         date: new Date().toISOString(),
         rating: 5,
-        billValue: 0, // It's a redemption, not a new bill per se in this logic context
-        savedValue: amountUsed, // This is what we saved the user
+        billValue: 0,
+        savedValue: amountUsed,
         cashbackEarned: 0,
         comment: 'Utilização de Saldo Cashback'
       };
       
       setValidationHistory(prev => [redemptionRecord, ...prev]);
-      
-      // Close modal is handled by UI flow usually or we force check here? 
-      // The flow itself handles the success screen then user closes it which calls onClose below.
     }
   };
 
@@ -184,6 +187,17 @@ const App: React.FC = () => {
   // Auth Overlay
   if (showAuth) {
     return <Auth onLogin={handleAuthSuccess} onClose={() => setShowAuth(false)} initialView={authInitialView} />;
+  }
+
+  // Admin Overlay
+  if (isAdminPanelOpen) {
+    return (
+      <AdminDashboard 
+        promotions={promotions} 
+        onUpdatePromotionStatus={handleUpdatePromotionStatus}
+        onClose={() => setIsAdminPanelOpen(false)}
+      />
+    );
   }
 
   // Validation Scanner Overlay
@@ -224,12 +238,26 @@ const App: React.FC = () => {
     switch (currentPath) {
       case '/':
         return (
-          <LandingPage 
-            onExplore={() => setCurrentPath('/explore')} 
-            featuredPromotions={promotions}
-            onSelectPromotion={handleSelectPromotion}
-            onBuyAccess={handleBuyAccessClick}
-          />
+          <>
+            {user?.role === UserRole.ADMIN && (
+              <div className="fixed top-20 right-6 z-40 animate-bounce">
+                <button 
+                  onClick={() => setIsAdminPanelOpen(true)}
+                  className="bg-[#0F172A] text-[#C0A062] px-4 py-2 rounded-full shadow-2xl font-bold text-[10px] uppercase tracking-widest flex items-center gap-2 border border-[#C0A062]/30"
+                >
+                  <ShieldCheck size={14} /> Painel Admin
+                </button>
+              </div>
+            )}
+            <LandingPage 
+              onExplore={() => setCurrentPath('/explore')} 
+              featuredPromotions={promotions.filter(p => !selectedCity || p.restaurantAddress.includes(selectedCity.split(',')[0]))}
+              onSelectPromotion={handleSelectPromotion}
+              onBuyAccess={handleBuyAccessClick}
+              selectedCity={selectedCity}
+              onCityChange={setSelectedCity}
+            />
+          </>
         );
       
       case '/wallet':
@@ -243,10 +271,17 @@ const App: React.FC = () => {
                  <button onClick={handleLoginClick} className="bg-[#0F172A] text-white px-8 py-3.5 rounded-full font-bold shadow-lg text-sm">Entrar Agora</button>
              </div>
         );
-        return <CouponWallet coupons={coupons} onSelectForValidation={setCouponToValidate} />;
+        return (
+          <CouponWallet 
+            coupons={coupons} 
+            onSelectForValidation={setCouponToValidate} 
+            promotions={promotions}
+            onExplore={() => setCurrentPath('/explore')}
+            onSelectPromotion={handleSelectPromotion}
+          />
+        );
       
       case '/history':
-        // HISTORY Route is now the Profile/Economy Dashboard
         return (
           <Profile 
             user={user!} 
@@ -263,7 +298,8 @@ const App: React.FC = () => {
       case '/explore':
         const filteredPromotions = promotions.filter(p => 
           (selectedCategory === 'all' || p.category === selectedCategory) &&
-          (p.restaurantName.toLowerCase().includes(searchTerm.toLowerCase()) || p.title.toLowerCase().includes(searchTerm.toLowerCase()))
+          (p.restaurantName.toLowerCase().includes(searchTerm.toLowerCase()) || p.title.toLowerCase().includes(searchTerm.toLowerCase())) &&
+          (!selectedCity || p.restaurantAddress.includes(selectedCity.split(',')[0]))
         ).sort((a, b) => {
           if (sortBy === 'distance') {
             return a.distanceKm - b.distanceKm;
@@ -273,7 +309,6 @@ const App: React.FC = () => {
 
         return (
           <div className="pt-20 px-4 pb-24 min-h-screen bg-white">
-             {/* Header Section of Explore */}
              <div className="flex items-center gap-2 mb-4">
                 <button onClick={() => setCurrentPath('/')} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
                   <ArrowLeft size={20} className="text-[#0F172A]" />
@@ -290,7 +325,6 @@ const App: React.FC = () => {
                 </div>
              </div>
 
-             {/* Filters Scroll */}
              <div className="flex items-center gap-2 overflow-x-auto pb-4 no-scrollbar mb-2">
                 <button 
                   onClick={() => setSortBy(sortBy === 'distance' ? 'default' : 'distance')}
@@ -317,7 +351,6 @@ const App: React.FC = () => {
                 ))}
              </div>
 
-             {/* List */}
              <div>
                {filteredPromotions.map(promo => (
                  <PromotionCard key={promo.id} promotion={promo} onClick={handleSelectPromotion} />
@@ -337,7 +370,7 @@ const App: React.FC = () => {
 
   return (
     <div className="bg-[#F3F4F6] min-h-screen font-sans text-gray-900">
-      {!showAuth && (
+      {!showAuth && !isAdminPanelOpen && (
         <Navbar 
           currentUser={user} 
           currentPath={currentPath}

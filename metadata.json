@@ -1,7 +1,8 @@
 {
-  "name": "ONDEIRBC",
-  "description": "The premier gastronomic promotion platform for Balneário Camboriú. Explore exclusive Buy 1 Get 1 offers and manage your digital coupon wallet.",
+  "name": "2Wine",
+  "description": "A melhor experiência em vinhos do Brasil. Compre 1 garrafa e ganhe outra nos melhores restaurantes e wine bars do país.",
   "requestFramePermissions": [
     "geolocation"
-  ]
+  ],
+  "majorCapabilities": []
 }

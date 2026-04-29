@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, CheckCircle, MapPin, UserPlus, LogIn } from 'lucide-react';
+import { ArrowLeft, CheckCircle, MapPin, UserPlus, LogIn, Wine } from 'lucide-react';
 import { User } from '../types';
 
 interface AuthProps {
@@ -70,72 +70,72 @@ export const Auth: React.FC<AuthProps> = ({ onLogin, onClose, initialView = 'log
   // LOGIN VIEW
   if (view === 'login') {
     return (
-      <div className="fixed inset-0 z-[60] bg-white flex flex-col">
-        <div className="bg-[#0F172A] h-14 flex items-center px-4 justify-between">
+      <div className="fixed inset-0 z-[60] bg-[#F5F2ED] flex flex-col">
+        <div className="bg-[#4B0002] h-14 flex items-center px-4 justify-between shadow-lg">
            <button onClick={onClose} className="text-white">
              <ArrowLeft size={24} />
            </button>
-           <span className="text-white font-semibold text-sm uppercase tracking-wide">Login</span>
+           <span className="text-white font-serif font-black italic tracking-tighter text-lg">2Wine</span>
            <div className="w-6"></div> {/* Spacer */}
         </div>
         
         <div className="flex-1 flex flex-col items-center justify-center px-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
            <div className="mb-10 text-center">
-             <div className="inline-flex items-center justify-center gap-2 mb-2">
-                <MapPin size={32} className="text-[#0F172A]" strokeWidth={2.5} />
+             <div className="inline-flex items-center justify-center gap-2 mb-4">
+                <Wine size={48} strokeWidth={1.5} className="text-[#4B0002]" />
              </div>
-             <h1 className="text-2xl font-bold text-[#0F172A] tracking-tight">Bem-vindo de volta!</h1>
-             <p className="text-gray-400 text-sm mt-1">Acesse sua conta para utilizar seus benefícios.</p>
+             <h1 className="text-3xl font-serif italic font-bold text-[#4B0002] tracking-tight">Bem-vindo à Adega.</h1>
+             <p className="text-gray-500 text-sm mt-2 max-w-[240px] mx-auto">Acesse sua conta para degustar seus benefícios exclusivos.</p>
            </div>
 
            <form onSubmit={handleLoginSubmit} className="w-full max-w-sm space-y-4">
              <div>
-               <label className="text-xs font-bold text-gray-500 uppercase tracking-wide ml-1 mb-1 block">Email</label>
+               <label className="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] ml-1 mb-1.5 block">Email</label>
                <input 
                  type="email" 
                  required
-                 placeholder="seu@email.com"
-                 className="w-full h-14 px-4 rounded-xl border border-gray-300 text-base focus:ring-2 focus:ring-[#0F172A] focus:border-transparent outline-none transition-all placeholder:text-gray-300"
+                 placeholder="seu@degustador.com"
+                 className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-white text-base focus:ring-2 focus:ring-[#4B0002] focus:border-transparent outline-none transition-all placeholder:text-gray-300 shadow-sm"
                  value={email}
                  onChange={e => setEmail(e.target.value)}
                />
              </div>
              <div>
-               <label className="text-xs font-bold text-gray-500 uppercase tracking-wide ml-1 mb-1 block">Senha</label>
+               <label className="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] ml-1 mb-1.5 block">Senha</label>
                <input 
                  type="password" 
                  required
-                 placeholder="Sua senha"
-                 className="w-full h-14 px-4 rounded-xl border border-gray-300 text-base focus:ring-2 focus:ring-[#0F172A] focus:border-transparent outline-none transition-all placeholder:text-gray-300"
+                 placeholder="Seu código secreto"
+                 className="w-full h-14 px-5 rounded-2xl border border-gray-200 bg-white text-base focus:ring-2 focus:ring-[#4B0002] focus:border-transparent outline-none transition-all placeholder:text-gray-300 shadow-sm"
                  value={password}
                  onChange={e => setPassword(e.target.value)}
                />
              </div>
              
              <div className="text-right">
-                <button type="button" className="text-xs text-gray-400 hover:text-[#0F172A]">Esqueceu a senha?</button>
+                <button type="button" className="text-[10px] font-bold uppercase tracking-widest text-[#C0A062] hover:text-[#4B0002]">Esqueci minha senha</button>
              </div>
 
              <button 
                type="submit"
                disabled={loading}
-               className="w-full h-14 bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-lg rounded-full shadow-lg transition-all active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed uppercase tracking-wide flex items-center justify-center gap-2 mt-4"
+               className="w-full h-14 bg-[#4B0002] hover:bg-[#600002] text-white font-bold text-[10px] uppercase tracking-[0.3em] rounded-full shadow-xl shadow-red-950/20 transition-all active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-4"
              >
                {loading ? 'Entrando...' : (
                  <>
-                   <LogIn size={20} /> Entrar
+                    Entrar <LogIn size={16} />
                  </>
                )}
              </button>
            </form>
 
-           <div className="mt-12 text-center">
-              <p className="text-gray-400 text-sm mb-3">Ainda não é membro?</p>
+           <div className="mt-16 text-center">
+              <p className="text-gray-400 text-[10px] uppercase tracking-widest mb-4">Ainda não é membro?</p>
               <button 
                 onClick={() => setView('register')}
-                className="text-[#C0A062] font-bold text-sm uppercase tracking-wider border border-[#C0A062] rounded-full px-6 py-2 hover:bg-[#C0A062] hover:text-white transition-all"
+                className="text-[#C0A062] font-bold text-[10px] uppercase tracking-[0.2em] border border-[#C0A062] rounded-full px-8 py-3 hover:bg-[#C0A062] hover:text-white transition-all shadow-sm"
               >
-                Criar minha conta
+                Tornar-se Membro
               </button>
            </div>
         </div>
@@ -145,19 +145,19 @@ export const Auth: React.FC<AuthProps> = ({ onLogin, onClose, initialView = 'log
 
   // REGISTRATION VIEW
   return (
-    <div className="fixed inset-0 z-[60] bg-[#F9FAFB] flex flex-col overflow-y-auto">
-       <div className="bg-[#0F172A] h-16 shrink-0 flex items-center px-4 sticky top-0 z-10 shadow-md justify-between">
+    <div className="fixed inset-0 z-[60] bg-[#F5F2ED] flex flex-col overflow-y-auto">
+       <div className="bg-[#4B0002] h-16 shrink-0 flex items-center px-4 sticky top-0 z-10 shadow-md justify-between">
          <button onClick={() => setView('login')} className="text-white p-2">
            <ArrowLeft size={24} />
          </button>
-         <span className="text-white font-semibold text-sm uppercase tracking-wide">Novo Cadastro</span>
+         <span className="text-white font-serif font-black italic tracking-tighter text-xl">2Wine</span>
          <div className="w-6"></div>
       </div>
 
       <div className="p-6 pb-24 max-w-lg mx-auto w-full animate-in slide-in-from-right duration-300">
-         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 mb-6 text-center">
-            <h3 className="text-[#0F172A] font-bold text-lg mb-1">Crie sua conta</h3>
-            <p className="text-gray-500 text-sm">Preencha seus dados para liberar seu acesso exclusivo.</p>
+         <div className="bg-white p-8 rounded-3xl shadow-xl shadow-red-950/5 border border-gray-50 mb-8 text-center">
+            <h3 className="text-[#4B0002] font-serif italic text-2xl mb-2">Crie sua conta</h3>
+            <p className="text-gray-500 text-sm font-light">Preencha seus dados para entrar no Círculo de Sommeliers.</p>
          </div>
 
          <form onSubmit={handleRegisterSubmit} className="space-y-4">
@@ -166,7 +166,7 @@ export const Auth: React.FC<AuthProps> = ({ onLogin, onClose, initialView = 'log
                  type="email" 
                  required
                  placeholder="Seu melhor email"
-                 className="w-full h-14 px-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0F172A] outline-none"
+                 className="w-full h-14 px-5 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-[#4B0002] outline-none shadow-sm"
                  value={email}
                  onChange={e => setEmail(e.target.value)}
             />
@@ -175,7 +175,7 @@ export const Auth: React.FC<AuthProps> = ({ onLogin, onClose, initialView = 'log
                <input 
                   type="password" 
                   placeholder="Crie uma Senha" 
-                  className="w-full h-14 px-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0F172A] outline-none"
+                  className="w-full h-14 px-5 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-[#4B0002] outline-none shadow-sm"
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   required
@@ -183,17 +183,17 @@ export const Auth: React.FC<AuthProps> = ({ onLogin, onClose, initialView = 'log
                <input 
                   type="password" 
                   placeholder="Confirme sua Senha" 
-                  className="w-full h-14 px-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0F172A] outline-none"
+                  className="w-full h-14 px-5 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-[#4B0002] outline-none shadow-sm"
                   required
                />
             </div>
 
-            <hr className="border-gray-200 my-6" />
+            <div className="h-px bg-gray-100 my-8" />
 
             <input 
               type="text" 
               placeholder="Nome Completo" 
-              className="w-full h-14 px-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0F172A] outline-none"
+              className="w-full h-14 px-5 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-[#4B0002] outline-none shadow-sm"
               value={formData.name}
               onChange={e => setFormData({...formData, name: e.target.value})}
               required
@@ -202,7 +202,7 @@ export const Auth: React.FC<AuthProps> = ({ onLogin, onClose, initialView = 'log
             <input 
               type="tel" 
               placeholder="Número de telefone" 
-              className="w-full h-14 px-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0F172A] outline-none"
+              className="w-full h-14 px-5 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-[#4B0002] outline-none shadow-sm"
               value={formData.phone}
               onChange={e => setFormData({...formData, phone: e.target.value})}
               required
@@ -211,7 +211,7 @@ export const Auth: React.FC<AuthProps> = ({ onLogin, onClose, initialView = 'log
              <input 
               type="text" 
               placeholder="CPF" 
-              className="w-full h-14 px-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0F172A] outline-none"
+              className="w-full h-14 px-5 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-[#4B0002] outline-none shadow-sm"
               value={formData.cpf}
               onChange={e => setFormData({...formData, cpf: e.target.value})}
               required
@@ -221,13 +221,13 @@ export const Auth: React.FC<AuthProps> = ({ onLogin, onClose, initialView = 'log
                <input 
                 type="date" 
                 placeholder="Data de Nasc." 
-                className="w-full h-14 px-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0F172A] outline-none text-gray-500"
+                className="w-full h-14 px-5 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-[#4B0002] outline-none text-gray-500 shadow-sm"
                 value={formData.birth}
                 onChange={e => setFormData({...formData, birth: e.target.value})}
                 required
               />
               <select 
-                className="w-full h-14 px-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0F172A] outline-none bg-white text-gray-500"
+                className="w-full h-14 px-5 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-[#4B0002] outline-none bg-white text-gray-500 shadow-sm"
                 value={formData.gender}
                 onChange={e => setFormData({...formData, gender: e.target.value})}
               >
@@ -237,33 +237,33 @@ export const Auth: React.FC<AuthProps> = ({ onLogin, onClose, initialView = 'log
               </select>
             </div>
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center gap-3 pt-4">
                <input 
                 type="checkbox" 
                 id="terms" 
-                className="w-5 h-5 text-[#0F172A] rounded focus:ring-[#0F172A]"
+                className="w-5 h-5 text-[#4B0002] rounded focus:ring-[#4B0002]"
                 checked={formData.terms}
                 onChange={e => setFormData({...formData, terms: e.target.checked})}
               />
-               <label htmlFor="terms" className="text-sm text-gray-600">
-                 Declaro que li e aceito os <span className="text-[#00477E] font-bold">termos de uso</span>
+               <label htmlFor="terms" className="text-xs text-gray-600 leading-relaxed">
+                 Declaro que li e aceito os <span className="text-[#C0A062] font-bold">termos de uso</span> e a <span className="text-[#C0A062] font-bold">política de privacidade</span>
                </label>
             </div>
 
             <button 
                type="submit"
                disabled={loading}
-               className="w-full h-14 bg-[#10B981] hover:bg-[#059669] text-white font-bold text-lg rounded-full shadow-lg shadow-emerald-100 transition-all active:scale-[0.98] mt-6 flex items-center justify-center gap-2 uppercase tracking-wide"
+               className="w-full h-14 bg-[#4B0002] hover:bg-[#600002] text-white font-bold text-[10px] uppercase tracking-[0.2em] rounded-full shadow-xl shadow-red-950/20 transition-all active:scale-[0.98] mt-8 flex items-center justify-center gap-2"
              >
                {loading ? 'Cadastrando...' : (
                  <>
-                   <UserPlus size={20} /> Finalizar Cadastro
+                   Finalizar Cadastro <UserPlus size={16} />
                  </>
                )}
              </button>
 
-             <div className="text-center pt-4 pb-8">
-                <button type="button" onClick={() => setView('login')} className="text-[#00477E] text-sm font-bold border border-[#00477E] rounded-full px-6 py-2">
+             <div className="text-center pt-6 pb-8">
+                <button type="button" onClick={() => setView('login')} className="text-[#4B0002] text-[10px] font-bold uppercase tracking-[0.2em] border-b border-[#4B0002] pb-1">
                   Já sou cadastrado
                 </button>
              </div>

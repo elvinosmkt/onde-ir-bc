@@ -11,6 +11,12 @@ export enum CouponStatus {
   EXPIRED = 'expired'
 }
 
+export enum PromotionStatus {
+  PENDING = 'pending',
+  ACTIVE = 'active',
+  PAUSED = 'paused'
+}
+
 export interface User {
   id: string;
   name: string;
@@ -19,6 +25,18 @@ export interface User {
   avatarUrl: string;
   credits: number;
   hasAccess: boolean;
+}
+
+// Added missing Coupon interface
+export interface Coupon {
+  id: string;
+  userId: string;
+  promotion: Promotion;
+  status: CouponStatus;
+  purchasedAt: string;
+  qrCodeData: string;
+  usedAt?: string;
+  validationCode?: string;
 }
 
 export interface UsageRule {
@@ -41,18 +59,18 @@ export interface ValidationRecord {
   userId: string;
   restaurantName: string;
   restaurantImage: string;
-  restaurantId?: string; // Added to link cashback
+  restaurantId?: string;
   date: string;
-  rating: number; // 1-5
-  billValue: number; // Total bill
-  savedValue: number; // Discount amount
-  cashbackEarned: number; // New field
+  rating: number;
+  billValue: number;
+  savedValue: number;
+  cashbackEarned: number;
   comment?: string;
 }
 
 export interface CashbackBalance {
   restaurantName: string;
-  restaurantId: string; // To match future promotions
+  restaurantId: string;
   balance: number;
   lastUpdated: string;
 }
@@ -63,6 +81,13 @@ export interface FoodMall {
   description: string;
   imageUrl: string;
   address: string;
+}
+
+export interface MenuItem {
+  name: string;
+  price: number;
+  description?: string;
+  category: string;
 }
 
 export interface Promotion {
@@ -86,20 +111,12 @@ export interface Promotion {
   phone?: string;
   instagram?: string;
   coordinates?: { lat: number; lng: number };
-  mallId?: string; // Links to a FoodMall
+  mallId?: string;
   rating?: number;
   reviewCount?: number;
-}
-
-export interface Coupon {
-  id: string;
-  userId: string;
-  promotion: Promotion;
-  status: CouponStatus;
-  purchasedAt: string;
-  usedAt?: string;
-  qrCodeData: string;
-  validationCode?: string; // Short code for staff
+  status?: PromotionStatus; 
+  menuItems?: MenuItem[]; // Added for restaurant menu
+  menuUrl?: string; // Link to external menu
 }
 
 export interface RestaurantStats {
@@ -107,4 +124,11 @@ export interface RestaurantStats {
   revenueGenerated: number;
   activePromotions: number;
   views: number;
+}
+
+export interface AdminStats {
+  totalSavings: number;
+  activeUsers: number;
+  totalCashbackInCirculation: number;
+  monthlyRevenue: number;
 }

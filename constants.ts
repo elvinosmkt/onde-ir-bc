@@ -3,10 +3,10 @@
 import { Promotion, User, UserRole, RestaurantStats, FoodMall, Review, ValidationRecord } from './types';
 
 export const COLORS = {
-  primary: '#0F172A', // Slate 900 - Deep Premium Blue/Black
+  primary: '#4B0002', // Deep Wine Red / Burgundy
   gold: '#C0A062', // Premium Gold
-  secondary: '#334155', // Slate 700
-  background: '#FAFAFA', // Very light gray/white
+  secondary: '#1A1A1A', // Off Black
+  background: '#F5F2ED', // Warm Cream / Paper
   success: '#059669', // Emerald 600
   error: '#DC2626',
   surface: '#FFFFFF'
@@ -15,7 +15,7 @@ export const COLORS = {
 export const MOCK_USER: User = {
   id: 'u1',
   name: 'Visitante',
-  email: 'visitante@ondeirbc.com.br',
+  email: 'visitante@2wine.com.br',
   role: UserRole.USER,
   avatarUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop',
   credits: 0,
@@ -67,187 +67,226 @@ export const MOCK_VALIDATIONS: ValidationRecord[] = [
   {
     id: 'v1',
     userId: 'u1',
-    restaurantName: 'Yujin Temakeria',
-    restaurantImage: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=200&auto=format&fit=crop',
+    restaurantName: 'Grand Cru São Paulo',
+    restaurantImage: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=200&auto=format&fit=crop',
     date: '2024-02-15T20:30:00',
     rating: 5,
-    billValue: 240.00,
-    savedValue: 110.00,
-    cashbackEarned: 12.00,
-    comment: 'Excelente sushi!'
+    billValue: 450.00,
+    savedValue: 180.00,
+    cashbackEarned: 22.50,
+    comment: 'Seleção de vinhos incrível!'
   },
   {
     id: 'v2',
     userId: 'u1',
-    restaurantName: 'Brooklyn Burger',
-    restaurantImage: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&auto=format&fit=crop',
+    restaurantName: 'Enoteca Saint VinSaint',
+    restaurantImage: 'https://images.unsplash.com/photo-1566417713940-db46cb6007ec?w=200&auto=format&fit=crop',
     date: '2024-02-28T19:15:00',
     rating: 4,
-    billValue: 98.00,
-    savedValue: 38.00,
-    cashbackEarned: 4.90,
-    comment: 'O hambúrguer é ótimo.'
-  },
-  {
-    id: 'v3',
-    userId: 'u1',
-    restaurantName: 'Campano Carne',
-    restaurantImage: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=200&auto=format&fit=crop',
-    date: '2024-03-05T13:00:00',
-    rating: 5,
-    billValue: 350.00,
-    savedValue: 89.00,
-    cashbackEarned: 17.50,
-    comment: 'Melhor carne de BC.'
+    billValue: 320.00,
+    savedValue: 120.00,
+    cashbackEarned: 16.00,
+    comment: 'Vinhos naturais maravilhosos.'
   }
 ];
 
 export const FOOD_MALLS: FoodMall[] = [
   {
     id: 'm1',
-    name: 'Passeio San Miguel',
-    description: 'O primeiro shopping a céu aberto de BC. Charme, música e gastronomia.',
-    address: 'Av. Brasil, 3322',
-    imageUrl: 'https://images.unsplash.com/photo-1571212515416-f786d1a1a5b4?w=800&auto=format&fit=crop'
+    name: 'Vale dos Vinhedos',
+    description: 'A capital brasileira do vinho, no Rio Grande do Sul.',
+    address: 'Bento Gonçalves, RS',
+    imageUrl: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&auto=format&fit=crop'
   },
   {
     id: 'm2',
-    name: 'PZ Ecomall',
-    description: 'Gastronomia sustentável e arquitetura moderna integrada à natureza.',
-    address: 'Av. Brasil, 3393',
-    imageUrl: 'https://images.unsplash.com/photo-1581452441908-1f6d901b0451?w=800&auto=format&fit=crop'
-  },
-  {
-    id: 'm3',
-    name: 'NY Food Lounge',
-    description: 'A vibe cosmopolita de Nova York no centro de Balneário.',
-    address: 'Rua 51, Centro',
-    imageUrl: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&auto=format&fit=crop'
+    name: 'Jardins',
+    description: 'O polo gastronômico e de wine bars mais sofisticado de SP.',
+    address: 'São Paulo, SP',
+    imageUrl: 'https://images.unsplash.com/photo-1549488344-1f9b8d2bd1f3?w=800&auto=format&fit=crop'
   }
+];
+
+export const CITIES = [
+  'São Paulo, SP',
+  'Rio de Janeiro, RJ',
+  'Bento Gonçalves, RS',
+  'Curitiba, PR',
+  'Florianópolis, SC',
+  'Porto Alegre, RS',
+  'Belo Horizonte, MG',
+  'Brasília, DF'
 ];
 
 export const MOCK_PROMOTIONS: Promotion[] = [
   {
     id: 'p1',
     restaurantId: 'r1',
-    restaurantName: 'Yujin Temakeria',
-    restaurantAddress: 'Passeio San Miguel',
-    category: 'Sushi',
-    title: 'Na compra de um combinado de 40 peças ganhe outro igual',
-    description: 'A melhor experiência japonesa no coração do Passeio San Miguel.',
-    price: 110.00,
-    originalPrice: 220.00,
-    imageUrl: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800&auto=format&fit=crop',
-    logoUrl: 'https://ui-avatars.com/api/?name=Yujin&background=0F172A&color=fff&size=128',
+    restaurantName: 'Vinum Est',
+    restaurantAddress: 'Jardins, São Paulo',
+    category: 'Tinto',
+    title: 'Compre uma garrafa de Vinho Tinto e ganhe outra igual',
+    description: 'Curadoria exclusiva de rótulos europeus e sul-americanos nos Jardins.',
+    price: 180.00,
+    originalPrice: 360.00,
+    imageUrl: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800&auto=format&fit=crop',
+    logoUrl: 'https://ui-avatars.com/api/?name=Vinum&background=4B0002&color=fff&size=128',
     distanceKm: 0.0,
     expiryDate: '2024-12-31',
-    rules: ['Válido apenas jantar', 'Não cumulativo', 'Bebidas não inclusas'],
+    rules: ['Válido para rótulos selecionados', 'Não cumulativo'],
     usageDays: DEFAULT_USAGE_DAYS,
     acceptsNow: true,
-    phone: '(47) 99999-9999',
-    instagram: '@yujin',
-    mallId: 'm1',
-    rating: 4.8,
-    reviewCount: 124
+    phone: '(11) 99999-9999',
+    instagram: '@vinumest',
+    rating: 4.9,
+    reviewCount: 245,
+    menuUrl: 'https://vinumest.com.br/menu',
+    menuItems: [
+      { name: 'Malbec Reserva', price: 180, description: 'Vinho intenso de Mendoza', category: 'Tintos' },
+      { name: 'Cabernet Franc', price: 210, description: 'Elegante e frutado', category: 'Tintos' },
+      { name: 'Tábua de Queijos', price: 85, description: 'Seleção de queijos artesanais', category: 'Petiscos' }
+    ]
   },
   {
     id: 'p2',
     restaurantId: 'r2',
-    restaurantName: 'Campano Carne',
-    restaurantAddress: 'Passeio San Miguel',
-    category: 'Carnes',
-    title: 'Na compra de um prato de Picanha ganhe outro',
-    description: 'Cortes nobres preparados na parrilla argentina.',
-    price: 89.00,
-    originalPrice: 178.00,
-    imageUrl: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&auto=format&fit=crop',
-    logoUrl: 'https://ui-avatars.com/api/?name=Campano&background=78350F&color=fff&size=128',
+    restaurantName: 'Casa Valduga',
+    restaurantAddress: 'Vale dos Vinhedos, RS',
+    category: 'Espumante',
+    title: 'Compre um Espumante 130 e ganhe outro igual',
+    description: 'Experiência direta na vinícola mais premiada do Brasil em Bento Gonçalves.',
+    price: 150.00,
+    originalPrice: 300.00,
+    imageUrl: 'https://images.unsplash.com/photo-1553075241-768a49934250?w=800&auto=format&fit=crop',
+    logoUrl: 'https://ui-avatars.com/api/?name=Valduga&background=C0A062&color=fff&size=128',
     distanceKm: 0.0,
     expiryDate: '2024-11-20',
-    rules: ['Válido almoço e jantar', 'Terça a Domingo'],
+    rules: ['Válido no Varejo da Vinícola'],
     usageDays: DEFAULT_USAGE_DAYS,
     acceptsNow: true,
-    phone: '(47) 98888-8888',
-    instagram: '@campano',
+    phone: '(54) 2105-3122',
+    instagram: '@casavalduga',
     mallId: 'm1',
-    rating: 4.9,
-    reviewCount: 89
+    rating: 5.0,
+    reviewCount: 1540,
+    menuUrl: 'https://www.casavalduga.com.br/visitacao/menu',
+    menuItems: [
+      { name: 'Espumante 130 Brut', price: 150, description: 'O ícone da Casa Valduga', category: 'Espumantes' },
+      { name: 'Terroir Chardonnay', price: 120, description: 'Branco complexo e encorpado', category: 'Brancos' }
+    ]
   },
   {
     id: 'p3',
     restaurantId: 'r3',
-    restaurantName: 'Farm Fresh',
-    restaurantAddress: 'PZ Ecomall',
-    category: 'Saudável',
-    title: 'Na compra de uma salada especial ganhe um suco detox',
-    description: 'Ingredientes orgânicos e frescos direto da fazenda.',
-    price: 45.00,
-    originalPrice: 65.00,
-    imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&auto=format&fit=crop',
-    logoUrl: 'https://ui-avatars.com/api/?name=Farm&background=059669&color=fff&size=128',
-    distanceKm: 0.2,
+    restaurantName: 'Mistral Wine Bar',
+    restaurantAddress: 'JK Iguatemi, São Paulo',
+    category: 'Branco',
+    title: 'Compre uma garrafa de Chardonnay e ganhe outra igual',
+    description: 'O melhor lugar para degustar vinhos premiados em São Paulo.',
+    price: 120.00,
+    originalPrice: 240.00,
+    imageUrl: 'https://images.unsplash.com/photo-1506377247377-2a5b3b0ca3ef?w=800&auto=format&fit=crop',
+    logoUrl: 'https://ui-avatars.com/api/?name=Mistral&background=1A1A1A&color=fff&size=128',
+    distanceKm: 2.2,
     expiryDate: '2024-10-15',
     rules: ['Consumo no local'],
     usageDays: DEFAULT_USAGE_DAYS,
     acceptsNow: true,
-    phone: '(47) 97777-7777',
-    instagram: '@farmfresh',
-    mallId: 'm2',
-    rating: 4.7,
-    reviewCount: 56
+    phone: '(11) 3152-6050',
+    instagram: '@mistralvinhos',
+    rating: 4.8,
+    reviewCount: 312,
+    menuItems: [
+      { name: 'Catena Chardonnay', price: 120, description: 'Excelente branco argentino', category: 'Brancos' },
+      { name: 'Bruschetta Mediterrânea', price: 42, description: 'Tomates, manjericão e azeite', category: 'Petiscos' }
+    ]
   },
   {
     id: 'p4',
     restaurantId: 'r4',
-    restaurantName: 'Brooklyn Burger',
-    restaurantAddress: 'NY Food Lounge',
-    category: 'Burger',
-    title: 'Na compra de um NY Burger ganhe Fritas',
-    description: 'O autêntico sabor de Nova York em BC.',
-    price: 38.00,
-    originalPrice: 58.00,
-    imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&auto=format&fit=crop',
-    logoUrl: 'https://ui-avatars.com/api/?name=Brooklyn&background=334155&color=fff&size=128',
-    distanceKm: 1.5,
-    expiryDate: '2024-12-01',
-    rules: ['Segunda a Sexta'],
+    restaurantName: 'Enoteca Copacabana',
+    restaurantAddress: 'Copacabana, Rio de Janeiro',
+    category: 'Rosé',
+    title: 'Compre um Rosé Provance e ganhe outro igual',
+    description: 'A melhor curadoria de vinhos franceses de frente para o mar do Rio.',
+    price: 140.00,
+    originalPrice: 280.00,
+    imageUrl: 'https://images.unsplash.com/photo-1558001373-7b93ee48fffb?w=800&auto=format&fit=crop',
+    logoUrl: 'https://ui-avatars.com/api/?name=Enoteca&background=F43F5E&color=fff&size=128',
+    distanceKm: 5.5,
+    expiryDate: '2024-12-20',
+    rules: ['Válido de Terça a Quinta'],
     usageDays: DEFAULT_USAGE_DAYS,
-    acceptsNow: false,
-    phone: '(47) 96666-6666',
-    instagram: '@brooklyn',
-    mallId: 'm3',
-    rating: 4.5,
-    reviewCount: 201
+    acceptsNow: true,
+    phone: '(21) 2222-3344',
+    instagram: '@enotecario',
+    rating: 4.7,
+    reviewCount: 189,
+    menuItems: [
+      { name: 'Miraval Rose', price: 210, description: 'O clássico de Provence', category: 'Rosés' },
+      { name: 'Carpaccio de Salmão', price: 65, description: 'Finas fatias com alcaparras', category: 'Entradas' }
+    ]
   },
   {
     id: 'p5',
     restaurantId: 'r5',
-    restaurantName: 'Babilônia Gastronomia',
-    restaurantAddress: 'Av. Atlântica, 1000',
-    category: 'Contemporâneos',
-    title: 'Na compra de um prato principal ganhe outro',
-    description: 'Gastronomia internacional 24 horas.',
-    price: 120.00,
-    originalPrice: 240.00,
-    imageUrl: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?w=800&auto=format&fit=crop',
-    logoUrl: 'https://ui-avatars.com/api/?name=Babilonia&background=10B981&color=fff&size=128',
-    distanceKm: 0.1,
-    expiryDate: '2024-12-30',
-    rules: ['Não válido feriados', 'Taxa de serviço não inclusa'],
+    restaurantName: 'Terroir Curitiba',
+    restaurantAddress: 'Batel, Curitiba',
+    category: 'Tinto',
+    title: 'Compre uma garrafa de Pinot Noir e ganhe outra igual',
+    description: 'Vinhos de altitude e clima frio em um ambiente sofisticado no Batel.',
+    price: 165.00,
+    originalPrice: 330.00,
+    imageUrl: 'https://images.unsplash.com/photo-1528823331199-6516082f5362?w=800&auto=format&fit=crop',
+    logoUrl: 'https://ui-avatars.com/api/?name=Terroir&background=4B0002&color=fff&size=128',
+    distanceKm: 1.2,
+    expiryDate: '2024-12-31',
+    rules: ['Válido para consumo no restaurante'],
     usageDays: DEFAULT_USAGE_DAYS,
     acceptsNow: true,
-    phone: '(47) 3333-3333',
-    instagram: '@babiloniabc',
+    phone: '(41) 3333-4455',
+    instagram: '@terroircuritiba',
+    rating: 4.9,
+    reviewCount: 420,
+    menuUrl: 'https://terroircuritiba.com/menu',
+    menuItems: [
+      { name: 'Villa Francioni Pinot Noir', price: 165, description: 'Ícone catarinense', category: 'Tintos' },
+      { name: 'Mignon ao Molho Madeira', price: 110, description: 'Acompanha risoto de queijo', category: 'Pratos Principais' }
+    ]
+  },
+  {
+    id: 'p6',
+    restaurantId: 'r6',
+    restaurantName: 'Wine & Art Floripa',
+    restaurantAddress: 'Beira-mar Norte, Florianópolis',
+    category: 'Branco',
+    title: 'Compre um Sauvignon Blanc e ganhe outro igual',
+    description: 'Deguste vinhos brancos refrescantes na ilha da magia.',
+    price: 95.00,
+    originalPrice: 190.00,
+    imageUrl: 'https://images.unsplash.com/photo-1474767821094-a8fe320b332b?w=800&auto=format&fit=crop',
+    logoUrl: 'https://ui-avatars.com/api/?name=WineArt&background=EAB308&color=fff&size=128',
+    distanceKm: 3.8,
+    expiryDate: '2024-11-30',
+    rules: ['Necessário reserva antecipada'],
+    usageDays: DEFAULT_USAGE_DAYS,
+    acceptsNow: true,
+    phone: '(48) 3222-1100',
+    instagram: '@wineartfloripa',
     rating: 4.6,
-    reviewCount: 310
+    reviewCount: 215,
+    menuItems: [
+      { name: 'Sauvignon Blanc NZ', price: 130, description: 'Clássico da Nova Zelândia', category: 'Brancos' },
+      { name: 'Camarão na Moranga', price: 180, description: 'Especialidade da ilha', category: 'Pratos Principais' }
+    ]
   }
 ];
 
 export const CATEGORIES = [
-  { id: '1', name: 'Experiência', color: '#0F172A' },
-  { id: '2', name: 'Contemporâneos', color: '#334155', icon: 'chef' },
-  { id: '3', name: 'Bares & Drinks', color: '#C0A062', icon: 'drink' },
-  { id: '4', name: 'Pizzarias', color: '#DC2626', icon: 'pizza' },
-  { id: '5', name: 'Cafés', color: '#78350F', icon: 'coffee' },
-  { id: '6', name: 'Japonesa', color: '#EF4444', icon: 'sushi' },
+  { id: '1', name: 'Tintos', color: '#4B0002', icon: 'wine' },
+  { id: '2', name: 'Brancos', color: '#EAB308', icon: 'wine' },
+  { id: '3', name: 'Espumantes', color: '#C0A062', icon: 'sparkles' },
+  { id: '4', name: 'Rosés', color: '#F43F5E', icon: 'wine' },
+  { id: '5', name: 'Wine Bars', color: '#1A1A1A', icon: 'map-pin' },
+  { id: '6', name: 'Vinícolas', color: '#059669', icon: 'leaf' },
 ];
